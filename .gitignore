@@ -1,0 +1,17 @@
+# Work documents — not part of the web project
+*.xlsx
+*.xls
+*.docx
+*.doc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Env / secrets (if you add a backend later)
+.env
+.env.local

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Autism-Friendly Applicant Route | Isio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ── LOGIN SCREEN ────────────────────────────────────────────────────── -->
+  <div id="login-screen" class="admin-login">
+    <div class="login-card">
+      <span class="logo-text">isio</span>
+      <h1>Reception &amp; Admin Access</h1>
+      <p>Enter your PIN to view registered applicants and check people in.</p>
+      <form id="login-form" novalidate>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="pin-input">PIN</label>
+          <input
+            type="password"
+            id="pin-input"
+            name="pin"
+            class="pin-input"
+            maxlength="8"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="••••"
+            required
+          />
+          <span class="field-error" id="pin-error" role="alert" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content: center;">
+          <i data-lucide="log-in"></i>
+          Sign in
+        </button>
+      </form>
+      <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--c-text-muted);">
+        <a href="index.html" style="color: var(--c-primary);">← Back to applicant page</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ── ADMIN PANEL ──────────────────────────────────────────────────────── -->
+  <div id="admin-panel" hidden>
+
+    <header class="admin-header">
+      <div class="container">
+        <div>
+          <!-- INTEGRATION: Replace with <img src="isio-logo.svg" alt="Isio" style="height:32px;filter:brightness(0) invert(1)" /> -->
+          <span class="logo-text">isio</span>
+          <div class="admin-subtitle">Autism-Friendly Applicant Route — Admin Panel</div>
+        </div>
+        <div style="display:flex; gap:0.75rem; align-items:center;">
+          <span id="reg-count" style="font-size:0.875rem; opacity:0.75;"></span>
+          <button class="btn btn-outline" id="export-btn" style="color:#fff; border-color:rgba(255,255,255,0.4);">
+            <i data-lucide="download"></i>
+            Export CSV
+          </button>
+          <button class="btn btn-ghost" id="logout-btn">
+            <i data-lucide="log-out"></i>
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+
+        <!-- Stats bar -->
+        <div id="stats-bar" style="display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;"></div>
+
+        <div class="admin-toolbar">
+          <h2>Registered applicants</h2>
+          <input
+            type="search"
+            id="admin-search"
+            class="admin-search"
+            placeholder="Search by name, reference or role…"
+            aria-label="Search registrations"
+          />
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-outline btn-sm" id="filter-all" data-active="true">All</button>
+            <button class="btn btn-outline btn-sm" id="filter-pending">Pending</button>
+            <button class="btn btn-outline btn-sm" id="filter-arrived">Checked in</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="registrations-table" aria-label="Registered applicants">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th class="col-email">Email</th>
+                <th class="col-adjustments">Adjustments</th>
+                <th class="col-registered">Registered</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Populated by admin.js -->
+            </tbody>
+          </table>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <i data-lucide="inbox"></i>
+            <p><strong>No registrations yet</strong></p>
+            <p style="margin-top:0.4rem; font-size:0.875rem;">Registrations submitted on the applicant page will appear here.</p>
+          </div>
+        </div>
+
+        <!-- Detail drawer — dialog semantics for screen readers and keyboard users -->
+        <div
+          id="detail-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="detail-name"
+          style="
+            display: none; position: fixed; inset: 0; z-index: 200;
+            background: rgba(10,20,40,0.6); backdrop-filter: blur(4px);
+            align-items: flex-end; justify-content: center;
+          "
+        >
+          <div id="detail-card" style="
+            background: #fff; width: 100%; max-width: 600px;
+            border-radius: 20px 20px 0 0; padding: 2rem;
+            max-height: 85vh; overflow-y: auto;
+          ">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+              <h2 id="detail-name" style="font-size:1.25rem; color: var(--c-primary);"></h2>
+              <button id="detail-close" aria-label="Close applicant details" style="background:none; border:none; color: var(--c-text-muted); padding: 0.25rem; cursor:pointer;">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="detail-body"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
